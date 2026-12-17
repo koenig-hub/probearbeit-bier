@@ -1,12 +1,11 @@
 # Probearbeit Bier
 
-LaTeX-Projekt für die Matura-Probearbeit (XeLaTeX + Biber).
+LaTeX-Projekt für die Matura-Probearbeit (XeLaTeX).
 
 ## Voraussetzungen
 
 - `latexmk`
 - `xelatex`
-- `biber`
 
 ## Kompilieren
 
@@ -22,7 +21,7 @@ Reflexionsformular (`reflexionsformular.pdf`):
 latexmk reflexionsformular.tex
 ```
 
-Die Build-Konfiguration (XeLaTeX-Modus, Biber als Bibliographie-Tool) ist in `latexmkrc` hinterlegt und wird automatisch verwendet.
+Die Build-Konfiguration (XeLaTeX-Modus) ist in `latexmkrc` hinterlegt und wird automatisch verwendet.
 
 Zum fortlaufenden Beobachten und automatischen Neukompilieren bei Änderungen:
 
@@ -53,9 +52,9 @@ Die Arbeit ist in mehrere `.tex`-Dateien aufgeteilt. Aufbau und Formatierung ric
 | Datei | Zweck |
 |---|---|
 | `main.tex` | Hauptdokument. Bindet alle anderen Dateien in der vorgeschriebenen Reihenfolge ein (Titelblatt, Inhaltsverzeichnis, Kapitel, Quellenverzeichnis, KI-Tools, Anhang, Selbständigkeitserklärung) und steuert die Paginierung (Seitenzahlen erst ab dem Abstract sichtbar). |
-| `preamble.tex` | Präambel mit sämtlichen Formatvorgaben: Seitenränder, Schrift (Carlito als Calibri-Ersatz), Sprache und Schweizer Anführungszeichen, Zeilenabstände, Kopf-/Fusszeile, Beschriftung von Abbildungen/Tabellen, Pakete für Tabellen und Diagramme (`pgfplots`, `pgfplotstable`, `siunitx`) sowie `biblatex` mit Kurzbelegen in Klammern und eigenen Vorlagen für das Quellenverzeichnis. Hier werden nur Layout-Änderungen vorgenommen, kein Inhalt. |
-| `latexmkrc` | Build-Konfiguration für `latexmk` (XeLaTeX + Biber). |
-| `quellen.bib` | Literaturdatenbank. Jeder Eintrag braucht ein `keywords`-Feld (`literatur`, `internet`, `abbildung` oder `tabelle`), damit er im richtigen Teil des Quellenverzeichnisses erscheint. |
+| `preamble.tex` | Präambel mit sämtlichen Formatvorgaben: Seitenränder, Schrift (Carlito als Calibri-Ersatz), Sprache und Schweizer Anführungszeichen, Zeilenabstände, Kopf-/Fusszeile, Beschriftung von Abbildungen/Tabellen, Pakete für Tabellen und Diagramme (`pgfplots`, `pgfplotstable`, `siunitx`) sowie die Befehle für nummerierte Quellenverweise (`\quelle{n}` ergibt hochgestellt «[n]») und die Formatierung des Literaturverzeichnisses (`literaturliste`, `\lit{n}`). Hier werden nur Layout-Änderungen vorgenommen, kein Inhalt. |
+| `latexmkrc` | Build-Konfiguration für `latexmk` (XeLaTeX). |
+| `literaturverzeichnis.tex` | Nummeriertes Literaturverzeichnis ([1], [2], …), übernommen aus dem Word-Zwischenbericht (gleiche Formatierung: hängender Einzug 1 cm, 4 pt Abstand). Im Text wird nur mit `\quelle{n}` auf die Nummer verwiesen. Neue Quellen fortlaufend mit `\lit{n}` anfügen. |
 
 ### Titelei und Schlussteile
 
@@ -78,7 +77,7 @@ Die Kapitel folgen dem Aufbau einer naturwissenschaftlichen Arbeit (Handbuch Kap
 | `02-einleitung.tex` | Einleitung (Kapitel 1): Untersuchungsgegenstand, Problemstellung, Theorie, Ziel der Arbeit und am Schluss die Hypothesen. |
 | `03-material-methoden.tex` | Material und Methoden: Zutaten und Bezugsquellen, Braugeräte, Rezept und Brauprotokoll, Messmethoden – so beschrieben, dass der Versuch wiederholbar ist. |
 | `04-resultate.tex` | Resultate: Messwerte und Gärverlauf, ohne Interpretation. Tabelle und Diagramm werden beim Kompilieren direkt aus `daten/gaerung.csv` erzeugt. |
-| `05-diskussion.tex` | Diskussion: Vergleich mit Literatur und Hypothesen, offene Fragen und Fazit (sachlicher und persönlicher Teil). Enthält Beispiele für Kurzbelege (`\parencite`, `\vgl`). |
+| `05-diskussion.tex` | Diskussion: Vergleich mit Literatur und Hypothesen, offene Fragen und Fazit (sachlicher und persönlicher Teil). Quellenverweise nur als Nummer (`\quelle{n}`). |
 
 ### Weitere Verzeichnisse
 

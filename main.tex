@@ -4,7 +4,7 @@
 % Aufbau gemäss Handbuch Projekte KSWO 2025, Kap. 7.1.2
 % (naturwissenschaftliche Arbeit).
 %
-% Kompilieren: xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex
+% Kompilieren: xelatex main.tex && xelatex main.tex
 % (oder: latexmk main.tex, siehe latexmkrc)
 %
 % Stilhinweis (Handbuch Kap. 7.3): Zahlen bis zwölf sowie alle
@@ -40,13 +40,8 @@
 \include{kapitel/04-resultate}
 \include{kapitel/05-diskussion}
 
-% ---- Quellenverzeichnis, aufgeteilt gemäss Handbuch Kap. 7.5.1 -----
-% Jeder Eintrag in quellen.bib braucht das passende keywords-Feld
-% (literatur / internet / abbildung / tabelle).
-\printbibliography[keyword=literatur, title=Literatur]
-\printbibliography[keyword=internet, title=Internetquellen]
-\printbibliography[keyword=abbildung, title=Abbildungen]
-\printbibliography[keyword=tabelle, title=Tabellen]
+% ---- Literaturverzeichnis (nummeriert, Verweise im Text mit \quelle{n}) ---
+\input{literaturverzeichnis}
 
 % ---- Verwendete KI-Tools, zwingend bei KI-Einsatz (Handbuch Kap. 7.4.2) ---
 \input{ki-tools}

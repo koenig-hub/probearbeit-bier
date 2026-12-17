@@ -21,12 +21,11 @@ schnell wiederfindet, ohne das Handbuch erneut durchsuchen zu müssen.
 
 | Frage | Entscheidung | Warum |
 |---|---|---|
-| Arbeitsumgebung | Lokal aufbauen (XeLaTeX, Biber), Overleaf-kompatibel halten | Nutzer will evtl. später auf Overleaf wechseln; keine absoluten Pfade, nur Standardpakete verwendet |
+| Arbeitsumgebung | Lokal aufbauen (XeLaTeX), Overleaf-kompatibel halten | Nutzer will evtl. später auf Overleaf wechseln; keine absoluten Pfade, nur Standardpakete verwendet |
 | Schriftart | Carlito (Calibri-metrisch-kompatibel), Alternative Liberation Sans (Arial) auskommentiert | Handbuch verlangt "gut lesbare Schrift, z.B. Calibri oder Arial"; beide Fonts sind lokal bereits installiert |
 | Dokumentklasse | `scrreprt` (KOMA-Script) | Sauberes Kapitel-Handling, gute Header/Footer-Integration via `scrlayer-scrpage` (kein fancyhdr-Konflikt mit KOMA) |
-| Zitierstil | **Kurzbelege in Klammern**, z.B. `(Kruse 2015, S. 23)`, kein Fussnotenapparat | Explizite Nutzerentscheidung (Handbuch erlaubt beides, Kap. 7.5.2) |
-| Bibliografie-Format | Eigene `\DeclareBibliographyDriver`-Treiber statt Standard-`authoryear`-Stil | Standardstile setzen "(Jahr)" direkt nach dem Namen; Handbuch will "Nachname, Vorname: Titel. ... Ort Jahr." -- musste von Hand nachgebaut werden |
-| Quellenverzeichnis-Aufteilung | 4 `\printbibliography[keyword=...]`-Blöcke: Literatur/Internetquellen/Abbildungen/Tabellen | Handbuch S. 81 verlangt genau diese Aufteilung |
+| Zitierstil | **Nummerierte Verweise**: im Text nur die Nummer in eckigen Klammern, hochgestellt (`\quelle{1}` → [1]) | Explizite Nutzerentscheidung (17.12.2026); ersetzt die frühere Variante mit Kurzbelegen in Klammern |
+| Literaturverzeichnis | Von Hand gepflegt in `literaturverzeichnis.tex` (kein biblatex/Biber mehr), Inhalt und Formatierung 1:1 aus `PU_Arbeit_Zwischenbericht.docx` | Jeder Verweis hat eine eigene Nummer mit Seitenangabe, auch bei mehrfach verwendetem Buch -- das bildet biblatex nicht sinnvoll ab |
 | Gliederungstiefe | Maximal **2 Unterebenen** unter dem Kapitel: `\section` (1.1) und `\subsection` (1.1.1); `\subsubsection` (würde 1.1.1.1 ergeben) wird im ganzen Dokument **nicht verwendet** | Explizite Nutzerentscheidung; entspricht dem KOMA-Script-Standardwert `secnumdepth=2` für `scrreprt`, daher in `preamble.tex` keine zusätzliche Einstellung nötig -- die Disziplin, kein `\subsubsection` einzusetzen, muss aber in allen `kapitel/*.tex`-Dateien eingehalten werden |
 
 ## Was im LaTeX-Code technisch gelöst wurde
@@ -43,23 +42,9 @@ schnell wiederfindet, ohne das Handbuch erneut durchsuchen zu müssen.
   verfügbar, daher LaTeX-Kernel-Befehl direkt verwendet).
 - **Kopfzeile** zeigt automatisch das aktuelle Kapitel
   (`scrlayer-scrpage`, `automark`-Option).
-- **Eigene Bibliografie-Treiber** für `@book`, `@online`, `@incollection`,
-  `@article` in `preamble.tex`, alle gegen die exakten Beispiele aus dem
-  Handbuch (S. 94-96) getestet. Bekannte Stolpersteine dabei:
-  - `\printfield{edition}` und `\printfield{volume}` hängen selbst schon
-    "Auflage"/"Bd." an -- nicht doppelt ergänzen.
-  - `author` ist ein Namensfeld: mit `\ifnameundef` prüfen, nicht mit
-    `\iffieldundef` (sonst falsch-negativ).
-  - `\newunit*` gibt es nicht (nur `\setunit*`) -- ein Sternchen nach
-    `\newunit` wird sonst wörtlich als "*" ausgegeben.
-  - Text, der auf ")" endet (z.B. `(Hrsg.)`), unterdrückt ein direkt
-    danach eingefügtes `\addcolon` (biblatex-Doppelpunkt-Vermeidung) --
-    Doppelpunkt stattdessen literal in den `\printtext`-Block schreiben.
-- **Eigener Kurzbefehl `\vgl[Seite]{key}`** für Paraphrasen mit
-  vorangestelltem "Vgl." (Handbuch S. 97/99).
-- **Noch nicht abgedeckte Quellentypen**: Zeitungsartikel, Interviews,
-  AV-Medien (Handbuch S. 95-97) -- bei Bedarf nach demselben Muster wie
-  `@article`/`@incollection` in `preamble.tex` ergänzen.
+- **Literaturverzeichnis** (`literaturverzeichnis.tex`) mit eigener
+  Liste `literaturliste` in `preamble.tex`: "[n]", Tabulator, Text mit
+  hängendem Einzug 1 cm und 4 pt Abstand nach jedem Eintrag (wie in Word).
 
 ## Tabelle direkt aus CSV-Daten (pgfplotstable)
 
@@ -133,23 +118,16 @@ funktioniert:
 - Ausserdem: Hilfsmakronamen in solchen Codeblöcken **kein** `@` geben,
   ausser der Block liegt explizit in `\makeatletter…\makeatother`.
 
-## Echte Quelle bereits eingetragen
+## Literaturverzeichnis
 
-`quellen.bib` enthält bereits einen echten Eintrag (Zitierschlüssel
-`bruecklmeier2022`):
-
-> Brücklmeier, Jan: Bier brauen. Grundlagen, Rohstoffe, Brauprozess.
-> 2. Auflage. Stuttgart 2022.
-
-(Der zweite Eintrag, `wischenbart2013`, ist weiterhin nur ein generischer
-Platzhalter zur Demonstration des Internetquellen-Formats und sollte durch
-eine echte Quelle ersetzt werden.)
+`literaturverzeichnis.tex` enthält die 21 Einträge aus dem Word-Zwischenbericht
+(`PU_Arbeit_Zwischenbericht.docx`). Hauptquelle ist Brücklmeier, J.: Bier
+brauen (2. Auflage, Ulmer, Stuttgart 2022), jeweils mit eigener Seitenangabe.
 
 ## Einleitung: Beispieltext
 
 `kapitel/02-einleitung.tex` enthält bereits zwei kurze Beispielabsätze
-(Motivation/Kontext, Fragestellung zur Gärtemperatur) mit zwei Zitaten auf
-`bruecklmeier2022` (`\parencite{...}` und `\vgl[S.~45]{...}`) als
+(Motivation/Kontext, Fragestellung zur Gärtemperatur) als
 Ausgangspunkt -- als Platzhalter markiert, vor Abgabe durch eigene
 Formulierungen zu ersetzen.
 
@@ -199,7 +177,6 @@ Maturaarbeit) prüfen, ob eine offizielle Formularvorlage existiert.
   Kommentare, was gemäss Handbuch jeweils reingehört.
 - Titelblatt (`titelblatt.tex`) enthält Platzhaltertext (Namen, Klasse,
   Referent/in, Titel) -- noch anzupassen.
-- Bei Bedarf weitere Bibliografie-Treiber ergänzen (siehe oben).
 - `reflexionsformular.tex` ausfüllen (Tool-Tabelle, Reflexionsfragen) und
   einreichen; vor Abgabe offizielle Formularvorlage prüfen (siehe oben).
 - Vor der Abgabe: Checkliste Handbuch S. 103 (Kap. 7.6) durchgehen.

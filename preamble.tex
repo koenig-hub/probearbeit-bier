@@ -162,146 +162,35 @@
   }
 }
 
-% ---- Literaturverzeichnis: Kurzbelege in Klammern (Handbuch Kap. 7.5) --
-% "Meier 1993, S. 23" bzw. "Meier; Müller; Maurer 2003, S. 13-15" bzw.
-% "Meier u.a. 2003, S. 13-15" bei drei und mehr Autoren.
-% Hinweis: Die Handbuch-Regeln sind kleinteiliger, als es jeder
-% Standardstil abbildet (z.B. exaktes Datumsformat bei Internetquellen,
-% Sonderfälle bei Sekundärzitaten). Bei Bedarf hier feinjustieren.
-\usepackage[
-  backend=biber,
-  style=authoryear,
-  natbib=false,
-  maxcitenames=3,
-  mincitenames=1,
-  maxbibnames=99,
-  uniquename=false,
-  uniquelist=false,
-  giveninits=false,
-  dashed=false,
-  date=year,
-  urldate=terse,
-  datezeros=true,
-  sorting=nyt,
-]{biblatex}
-\addbibresource{quellen.bib}
+% ---- Literaturverzeichnis: nummerierte Belege [n] ---------------------
+% Übernommen aus PU_Arbeit_Zwischenbericht.docx: Im Text wird nur mit der
+% hochgestellten Nummer in eckigen Klammern auf das Literaturverzeichnis
+% verwiesen, z.B. "... Glucanasen.\quelle{1}" ergibt "...Glucanasen.[1]".
+% Das Verzeichnis selbst wird von Hand in literaturverzeichnis.tex
+% gepflegt (kein biblatex/Biber mehr).
+\newcommand*{\quelle}[1]{\textsuperscript{[#1]}}
 
-% Kein Komma zwischen Autor und Jahr: "Meier 1993" statt "Meier, 1993"
-\renewcommand*{\nameyeardelim}{\space}
-% Semikolon statt "und" zwischen mehreren Autoren (Handbuch S. 95)
-\renewcommand*{\multinamedelim}{\addsemicolon\space}
-\renewcommand*{\finalnamedelim}{\addsemicolon\space}
-% "u.a." statt "et al." (Handbuch S. 100 nennt beide Varianten, "u.a."
-% wird hier als Standard gewählt)
-\DefineBibliographyStrings{ngerman}{andothers = {u.\,a.}, urlseen = {Abruf}, edition = {Auflage}}
-
-% Titel im Quellenverzeichnis nicht kursiv (Handbuch-Beispiele S. 94-97
-% verwenden durchgehend einfachen Text ohne Auszeichnung)
-\DeclareFieldFormat[book,collection,online,report,thesis,article,incollection]{title}{#1}
-\DeclareFieldFormat{journaltitle}{#1}
-\DeclareFieldFormat{booktitle}{#1}
-% Bare URL ohne automatisches "URL:"-Präfix (Handbuch-Beispiele S. 96
-% zeigen die nackte Adresse)
-\DeclareFieldFormat{url}{\url{#1}}
-
-% Tageszahl/Monat des Abrufdatums zweistellig ausgeben (z.B. "06" statt
-% "6"), da \thefield{urlmonth} nicht automatisch nullgepolstert wird.
-\newcommand*{\kswopad}[1]{\ifnum#1<10 0#1\else #1\fi}
-
-% ---- Eigene Bibliografie-Vorlagen für das Quellenverzeichnis -----------
-% Standard-authoryear-Stile setzen "(Jahr)" direkt nach dem Namen; das
-% Handbuch will "Nachname, Vorname: Titel. ... Ort Jahr." (S. 94 ff.).
-% Hier für die vier häufigsten Fälle nachgebaut: Monografie (@book),
-% Internetquelle (@online), Sammelbandaufsatz (@incollection) und
-% Zeitschriftenaufsatz (@article). Für Zeitungsartikel, Interviews,
-% AV-Medien etc. (Handbuch S. 95-97) nach demselben Muster ergänzen.
-\makeatletter
-
-% Monografien (Handbuch S. 94):
-% "Nachname, Vorname: Titel. Untertitel. Bd. (Nr.). Auflage. Ort Jahr."
-% \printfield{edition} hängt bei numerischer Edition bereits selbst
-% ". <Auflagenstring>" an -- hier NICHT nochmals manuell ergänzen.
-\DeclareBibliographyDriver{book}{%
-  \printnames{author}%
-  \setunit{\addcolon\space}%
-  \printfield{title}%
-  \newunit
-  \printfield{subtitle}%
-  \newunit
-  \printfield{edition}%
-  \newunit
-  \printlist{location}%
-  \setunit*{\addspace}%
-  \printfield{year}%
-  \newunit\finentry}
-
-% Internetquellen (Handbuch S. 96):
-% "Nachname, Vorname (sofern vorhanden): Titel. URL (Abruf TT.MM.JJJJ)."
-% Achtung: "author" ist ein Namensfeld -- mit \ifnameundef prüfen, nicht
-% mit \iffieldundef (das erkennt Namensfelder fälschlich als leer).
-\DeclareBibliographyDriver{online}{%
-  \ifnameundef{author}
-    {\printfield{title}}
-    {\printnames{author}\setunit{\addcolon\space}\printfield{title}}%
-  \newunit
-  \printfield{url}%
-  \iffieldundef{urlyear}{}{%
-    \space\printtext[parens]{\bibstring{urlseen}~%
-      \kswopad{\thefield{urlday}}.\kswopad{\thefield{urlmonth}}.\thefield{urlyear}}}%
-  \newunit\finentry}
-
-% Aufsätze in Sammelbänden (Handbuch S. 95):
-% "Nachname, Vorname: Aufsatztitel. In: Nachname Hrsg., Vorname (Hrsg.):
-%  Buchtitel. Untertitel. Bd. (Nr.). Ort Jahr, Seiten."
-% BibTeX-Typ @incollection, "booktitle"/"booksubtitle" = Titel des
-% Sammelbandes, "editor" = Herausgeber/in, "volume" = Bandnummer.
-% Hinweis: \printfield{volume} hängt selbst bereits "Bd. " vor die Zahl
-% (Standardverhalten von biblatex) -- hier nicht nochmals manuell ergänzen.
-\DeclareBibliographyDriver{incollection}{%
-  \printnames{author}%
-  \setunit{\addcolon\space}%
-  \printfield{title}%
-  \newunit
-  \printtext{In\addcolon\space}%
-  \printnames{editor}\addspace\printtext{(Hrsg.):}\space
-  \printfield{booktitle}%
-  \newunit
-  \printfield{booksubtitle}%
-  \newunit
-  \iffieldundef{volume}{}{\printfield{volume}\newunit}%
-  \printlist{location}%
-  \setunit*{\addspace}%
-  \printfield{year}%
-  \setunit{\addcomma\space}%
-  \printfield{pages}%
-  \newunit\finentry}
-
-% Aufsätze in Zeitschriften (Handbuch S. 95):
-% "Nachname, Vorname: Aufsatztitel. In: Zeitschriftentitel mit
-%  Bandnummer, Seiten."
-% BibTeX-Typ @article. Handbuch-Beispiel "Praxis Geschichte 2/99" ist
-% Heft/Jahr in einem Feld -- dafür das "number"-Feld wörtlich so befüllen
-% (z.B. number = {2/99}), statt volume/number/year einzeln zu pflegen.
-\DeclareBibliographyDriver{article}{%
-  \printnames{author}%
-  \setunit{\addcolon\space}%
-  \printfield{title}%
-  \newunit
-  \printtext{In\addcolon\space}%
-  \printfield{journaltitle}%
-  \iffieldundef{number}{}{\setunit{\space}\printfield{number}}%
-  \setunit{\addcomma\space}%
-  \printfield{pages}%
-  \newunit\finentry}
-
-\makeatother
-
-% Kurzbefehl für Paraphrasen mit vorangestelltem "Vgl." (Handbuch S. 97/99)
-% Verwendung im Text: \vgl{quellenkey} oder mit Seitenzahl \vgl[S.~45]{quellenkey}
-\newrobustcmd*{\vgl}[2][]{\parencite[vgl.][#1]{#2}}
+% Einträge im Verzeichnis wie in Word: "[n]", Tabulator, Text mit
+% hängendem Einzug von 1 cm (567 twips) und 4 pt Abstand danach.
+\newenvironment{literaturliste}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1cm}%
+    \setlength{\labelwidth}{1cm}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{4pt}%
+    \renewcommand*{\makelabel}[1]{##1\hfill}}%
+  \raggedright
+}{\end{list}}
+\newcommand*{\lit}[1]{\item[{[#1]}]}
 
 % ---- Verlinkung (praktisch, keine Handbuchvorgabe) ---------------------
 \usepackage[hidelinks]{hyperref}
+% URLs im Literaturverzeichnis in normaler Textschrift (wie in Word)
+\urlstyle{same}
 
 % Hinweis: preamble.tex enthält absichtlich kein \begin{document} --
 % es wird per \input in main.tex eingebunden, das \begin{document} steht
