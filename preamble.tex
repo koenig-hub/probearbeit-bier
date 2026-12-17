@@ -94,6 +94,10 @@
 \graphicspath{{bilder/}}
 \usepackage{booktabs}
 \usepackage{siunitx}
+% Zahlen und Einheiten in der Textschrift (Carlito) statt in der
+% Mathe-Schrift setzen, damit sie in Tabellen/Fliesstext nicht abweichen
+\sisetup{mode=text}
+\DeclareSIUnit{\liter}{l} % wie im Fliesstext ("21 l" statt "21 L")
 \usepackage[table]{xcolor} % für Hintergrundfarben in Tabellen
 
 % ---- Tabellenfarben (Vorlage tabelle-beispiel_2.html) ------------------
@@ -101,6 +105,31 @@
 % beige hinterlegt, Rahmenlinien weiss (wie im HTML-Beispiel).
 \definecolor{bierheaderbg}{HTML}{E1A339}
 \definecolor{bierrowbg}{HTML}{ECC683}
+
+% Gemeinsamer Tabellenstil für handgeschriebene tabular-Tabellen (gleiche
+% Optik wie die pgfplotstable-Tabelle in kapitel/04-resultate.tex):
+% weisse 1-pt-Rahmenlinien, kleinere Schrift, mehr Zeilenabstand.
+% \extrarowheight sorgt für mehr Abstand oberhalb des Zelltexts (auch bei
+% mehrzeiligen p-Zellen, im Gegensatz zu \arraystretch); da es nur die
+% Höhe (nicht die Tiefe) des Zeilenstruts vergrössert, wird die
+% Strut-Tiefe zusätzlich um denselben Betrag erhöht (nicht auf die Höhe
+% angeglichen -- das liess den unteren Abstand doppelt so gross wirken,
+% weil Unterlängen viel kürzer sind als Oberlängen), damit oben und unten
+% optisch gleich viel Luft bleibt. Innerhalb der
+% table-Umgebung direkt nach \caption/\label aufrufen; die Wirkung endet
+% mit der Umgebung. Kopfzeile mit \rowcolor{bierheaderbg}, Datenzeilen
+% mit \rowcolor{bierrowbg} einfärben.
+\newcommand{\biertabellenstil}{%
+  \footnotesize
+  \arrayrulecolor{white}\setlength{\arrayrulewidth}{1pt}%
+  \setlength{\extrarowheight}{4pt}%
+  \dimen0=\ht\strutbox
+  \dimen2=\dp\strutbox
+  \setbox\strutbox\hbox{\vrule height\dimen0
+    depth\dimexpr\dimen2+\extrarowheight\relax width0pt}%
+}
+% Quellenangabe unterhalb einer Tabelle (wie in Tab. "gaerung")
+\newcommand{\tabellenquelle}[1]{\par\vspace{0.3em}{\footnotesize #1}}
 
 % Tabellen und Diagramme direkt aus CSV-Messdaten erzeugen (Daten bleiben
 % in der .csv, werden beim Kompilieren eingelesen statt in den

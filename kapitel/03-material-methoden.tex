@@ -21,89 +21,125 @@
 \section{Materialien, Chemikalien und Geräte}
 \label{sec:materialien-chemikalien-geraete}
 
-Die verwendeten Rohstoffe sind in Tabelle 2, die Chemikalien in Tabelle 3 und die Geräte in Tabelle 4 aufgeführt.
-Tabelle 2: Verwendete Rohstoffe mit Spezifikation, Bezugsort und eingesetzter Menge.
+Die verwendeten Rohstoffe sind in Tabelle~\ref{tab:rohstoffe}, die
+Chemikalien in Tabelle~\ref{tab:chemikalien} und die Geräte in
+Tabelle~\ref{tab:geraete} aufgeführt.
 
-\begin{table}
-\centering
-
-\begin{tabular}{| l | l | l | l |}
-\hline
-\textbf{Rohstoff} & \textbf{Spezifikation} & \textbf{Hersteller / Bezugsort} & \textbf{Menge} \\
-\hline
-
-Pale Ale Malz & Schweiz, geschrotet & Brau und Rauch Shop\textsuperscript{[11]} & 3.4 kg \\
-\hline
-Pilsner Malz & Schweiz, geschrotet & Brau und Rauch Shop\textsuperscript{[11]} & 0.4 kg \\
-\hline
-Hopfen Chinook & 12.5 \% α-Säure & Brau und Rauch Shop\textsuperscript{[11]} & 37.5 g \\
-\hline
-Hopfen Cascade & 5.9 \% α-Säure, USA & Brau und Rauch Shop\textsuperscript{[11]} & 22.5 g \\
-\hline
-Hopfen Mosaic & 12.2 \% α-Säure & Brau und Rauch Shop\textsuperscript{[11]} & 30 g \\
-\hline
-Trockenhefe SafAle US-05 & \textit{Saccharomyces cerevisiae}, 11.5 g pro Päckchen & Fermentis\textsuperscript{[12]} & 11.5 g \\
-\hline
-Mangopüree & 100.0 \% Mango, 13 g Zucker pro 100 g & Coop-Gruppe Genossenschaft\textsuperscript{ [13]} & 1.04 kg \\
-\hline
-Brauwasser & Leitungswasser Wohlen & KSWO & ca. 21 l \\
-\hline
-
-\end{tabular}
-
+% Tabellenformat gemäss Handbuch (S. 88 f., Checkliste S. 103): Überschrift
+% oberhalb, fortlaufend nummeriert, zentriert, umrandet, passt auf eine
+% Seite, im Text referenziert. Optik wie Tab. "gaerung" in
+% 04-resultate.tex (Stil \biertabellenstil in preamble.tex).
+\begin{table}[h]
+  \centering
+  \caption{Verwendete Rohstoffe mit Spezifikation, Bezugsort und
+    eingesetzter Menge.}
+  \label{tab:rohstoffe}
+  \biertabellenstil
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|r|}
+    \hline
+    \rowcolor{bierheaderbg}
+    \textbf{Rohstoff} & \textbf{Spezifikation} &
+      \textbf{Hersteller / Bezugsort} & \textbf{Menge} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Pale Ale Malz & Schweiz, geschrotet &
+      Brau und Rauch Shop\textsuperscript{[11]} & \SI{3.4}{\kilo\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Pilsner Malz & Schweiz, geschrotet &
+      Brau und Rauch Shop\textsuperscript{[11]} & \SI{0.4}{\kilo\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Hopfen Chinook & \SI{12.5}{\percent} α-Säure &
+      Brau und Rauch Shop\textsuperscript{[11]} & \SI{37.5}{\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Hopfen Cascade & \SI{5.9}{\percent} α-Säure, USA &
+      Brau und Rauch Shop\textsuperscript{[11]} & \SI{22.5}{\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Hopfen Mosaic & \SI{12.2}{\percent} α-Säure &
+      Brau und Rauch Shop\textsuperscript{[11]} & \SI{30}{\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Trockenhefe SafAle US-05 &
+      \textit{Saccharomyces cerevisiae}, \SI{11.5}{\gram} pro Päckchen &
+      Fermentis\textsuperscript{[12]} & \SI{11.5}{\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Mangopüree & \SI{100.0}{\percent} Mango,
+      \SI{13}{\gram} Zucker pro \SI{100}{\gram} &
+      Coop-Gruppe Genossenschaft\textsuperscript{[13]} &
+      \SI{1.04}{\kilo\gram} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Brauwasser & Leitungswasser Wohlen & KSWO & ca.\ \SI{21}{\liter} \\
+    \hline
+  \end{tabular}
 \end{table}
-\textit{Tabelle 3: Verwendete Chemikalien mit Konzentration bzw. Masse und Stoffmenge.}
 
-\begin{table}
-\centering
-
-\begin{tabular}{| l | l | l | l | l |}
-\hline
-\textbf{Chemikalie} & \textbf{Formel} & \textbf{Konzentration bzw. Masse} & \textbf{Stoffmenge} & \textbf{Bezug} \\
-\hline
-
-Saccharose (Haushaltszucker) & C\textsubscript{12}H\textsubscript{22}O\textsubscript{11}, 
-
-M = 342.34  & 75 g (2.5 g pro 0.5 l)
-
-  & 0.2191 mol & Aldi \\
-\hline
-Desinfektionsmittel (Isopropanol) & C\textsubscript{3}H\textsubscript{7}OH, 
-
-M = 60.11  & - & – & KSWO \\
-\hline
-
-\end{tabular}
-
+\begin{table}[h]
+  \centering
+  \caption{Verwendete Chemikalien mit Konzentration bzw.\ Masse und
+    Stoffmenge.}
+  \label{tab:chemikalien}
+  \biertabellenstil
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.2cm}|c|>{\raggedright\arraybackslash}p{1.4cm}|}
+    \hline
+    \rowcolor{bierheaderbg}
+    \textbf{Chemikalie} & \textbf{Formel} &
+      \textbf{Konzentration bzw.\ Masse} & \textbf{Stoffmenge} &
+      \textbf{Bezug} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Saccharose (Haushaltszucker) &
+      C\textsubscript{12}H\textsubscript{22}O\textsubscript{11},\newline
+      \textit{M} = \SI{342.34}{\gram\per\mole} &
+      \SI{75}{\gram} (\SI{2.5}{\gram} pro \SI{0.5}{\liter}) &
+      \SI{0.2191}{\mole} & Aldi \\
+    \hline
+    \rowcolor{bierrowbg}
+    Desinfektionsmittel (Isopropanol) &
+      C\textsubscript{3}H\textsubscript{7}OH,\newline
+      \textit{M} = \SI{60.11}{\gram\per\mole} &
+      -- & -- & KSWO \\
+    \hline
+  \end{tabular}
 \end{table}
 
-\textit{Tabelle 4: Verwendete Geräte mit Modell und Hersteller.}
-
-\begin{table}
-\centering
-
-\begin{tabular}{| l | l |}
-\hline
-\textbf{Gerät} & \textbf{Bezug} \\
-\hline
-
-Kochtopf 30 l & KSWO (Mensa) \\
-\hline
-Wärmequelle (externe Herdplatte) & KSWO \\
-\hline
-Thermometer & Migros-Genossenschafts-Bund \\
-\hline
-Haushaltswaage & Interdiscount \\
-\hline
-Feinwaage & KSWO \\
-\hline
-Gärfass mit Gärspund, 60l & Sandro Soom Privatbesitz, KSWO \\
-\hline
-Glasflaschen, 500 ml, mit Bügelverschluss & eigener Haushalt \\
-\hline
-
-\end{tabular}
-
+\begin{table}[h]
+  \centering
+  \caption{Verwendete Geräte mit Modell und Hersteller.}
+  \label{tab:geraete}
+  \biertabellenstil
+  \begin{tabular}{|l|l|}
+    \hline
+    \rowcolor{bierheaderbg}
+    \textbf{Gerät} & \textbf{Bezug} \\
+    \hline
+    \rowcolor{bierrowbg}
+    Kochtopf \SI{30}{\liter} & KSWO (Mensa) \\
+    \hline
+    \rowcolor{bierrowbg}
+    Wärmequelle (externe Herdplatte) & KSWO \\
+    \hline
+    \rowcolor{bierrowbg}
+    Thermometer & Migros-Genossenschafts-Bund \\
+    \hline
+    \rowcolor{bierrowbg}
+    Haushaltswaage & Interdiscount \\
+    \hline
+    \rowcolor{bierrowbg}
+    Feinwaage & KSWO \\
+    \hline
+    \rowcolor{bierrowbg}
+    Gärfass mit Gärspund, \SI{60}{\liter} & Sandro Soom Privatbesitz, KSWO \\
+    \hline
+    \rowcolor{bierrowbg}
+    Glasflaschen, \SI{500}{\milli\liter}, mit Bügelverschluss &
+      eigener Haushalt \\
+    \hline
+  \end{tabular}
 \end{table}
 
 \section{Maischen und Läutern}
